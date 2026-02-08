@@ -69,12 +69,20 @@ function Menu() {
   return (
     <div className="menu">
       <h2>our menu</h2>
-      <Pizza
-        name="Pizza Spinaci"
-        ingredient="omato, mozarella, spinach, and ricotta cheese"
-        image="pizzas/spinaci.jpg"
-        price={12}
-      />
+      <ul className="pizzas">
+        {/* {pizzaData.map((pizza) => (
+          <Pizza
+            name={pizza.name}
+            ingredient={pizza.ingredients}
+            image={pizza.photoName}
+            price={pizza.price}
+          />
+        ))} */}
+
+        {pizzaData.map((pizza) => (
+          <Pizza pizza={pizza} key={pizza.name} />
+        ))}
+      </ul>
     </div>
   );
 }
@@ -83,18 +91,16 @@ function Pizza(props) {
   console.log(props);
 
   return (
-    <div className="pizzas">
-      <div className="pizza">
-        <img src={props.image} alt={props.name} />
-        <div>
-          <h2>{props.name}</h2>
-          <p>{props.ingredient}</p>
-          <p>
-            Price: <span className="price">${props.price}</span>
-          </p>
-        </div>
+    <li className="pizza">
+      <img src={props.pizza.photoName} alt={props.name} />
+      <div>
+        <h2>{props.pizza.name}</h2>
+        <p>{props.pizza.ingredients}</p>
+        <p>
+          Price: <span className="price">${props.pizza.price}</span>
+        </p>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -103,19 +109,11 @@ function Footer() {
   const openHour = 12;
   const closeHour = 22;
   const isOpen = hour >= openHour && hour <= closeHour;
-
-  //   if () {
-  //    console.log()
-  //    ;
-  //   } else {
-  //     alert("Sorry we are currently closed");
-  //   }
   return (
     <div>
       <footer className="footer">
         {new Date().toLocaleTimeString()}We are currentlly open
       </footer>
-      ;
     </div>
   );
 }
