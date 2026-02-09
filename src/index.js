@@ -66,11 +66,16 @@ function Header() {
 }
 
 function Menu() {
+  const pizzas = pizzaData;
+  const numPizzas = pizzas.length
+
   return (
     <div className="menu">
       <h2>our menu</h2>
-      <ul className="pizzas">
-        {/* {pizzaData.map((pizza) => (
+
+      {pizzas && (
+        <ul className="pizzas">
+          {/* {pizzaData.map((pizza) => (
           <Pizza
             name={pizza.name}
             ingredient={pizza.ingredients}
@@ -79,10 +84,11 @@ function Menu() {
           />
         ))} */}
 
-        {pizzaData.map((pizza) => (
-          <Pizza pizza={pizza} key={pizza.name} />
-        ))}
-      </ul>
+          {pizzaData.map((pizza) => (
+            <Pizza pizza={pizza} key={pizza.name} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -112,7 +118,15 @@ function Footer() {
   return (
     <div>
       <footer className="footer">
-        {new Date().toLocaleTimeString()}We are currentlly open
+        {isOpen && (
+          <div className="order">
+            <p>
+              Were are open until <b>{closeHour}:00</b>. Come vist us or order
+              online
+            </p>
+            <button className="btn">Oder</button>
+          </div>
+        )}
       </footer>
     </div>
   );
