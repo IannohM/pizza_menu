@@ -67,13 +67,13 @@ function Header() {
 
 function Menu() {
   const pizzas = pizzaData;
-  const numPizzas = pizzas.length
+  const numPizzas = pizzas.length;
 
   return (
     <div className="menu">
       <h2>our menu</h2>
 
-      {pizzas && (
+      {numPizzas > 0 ? (
         <ul className="pizzas">
           {/* {pizzaData.map((pizza) => (
           <Pizza
@@ -88,6 +88,19 @@ function Menu() {
             <Pizza pizza={pizza} key={pizza.name} />
           ))}
         </ul>
+      ) : (
+        <div className="not-found">
+          <div className="not-found-content">
+            <img
+              src="IMG/no_item_found.jpg"
+              alt="No pizzas found"
+              className="not-found-image"
+            />
+            <h2 className="not-found-title">We're still working on our menu. Please come back later</h2>
+          </div>
+
+          <div className="not-found-decor">🍕✨🍕</div>
+        </div>
       )}
     </div>
   );
@@ -112,13 +125,13 @@ function Pizza(props) {
 
 function Footer() {
   const hour = new Date().getHours();
-  const openHour = 12;
+  const openHour = 23;
   const closeHour = 22;
   const isOpen = hour >= openHour && hour <= closeHour;
   return (
     <div>
       <footer className="footer">
-        {isOpen && (
+        {isOpen ? (
           <div className="order">
             <p>
               Were are open until <b>{closeHour}:00</b>. Come vist us or order
@@ -126,7 +139,7 @@ function Footer() {
             </p>
             <button className="btn">Oder</button>
           </div>
-        )}
+        ) : <p>We're happy to welcome you between {openHour}:00 and {closeHour}:00  </p> }
       </footer>
     </div>
   );
