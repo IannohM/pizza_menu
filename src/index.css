@@ -104,7 +104,6 @@ body {
   gap: 4.8rem;
 }
 
-
 .pizza {
   display: flex;
   gap: 3.2rem;
@@ -116,7 +115,7 @@ body {
   align-self: start;
 }
 
-.pizza div{
+.pizza div {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
@@ -129,7 +128,7 @@ body {
 }
 
 .price {
-  color: oklch(60.995% 0.17582 148.175);
+  color: oklch(43.2% 0.095 166.913);
   font-weight: 700;
 }
 
@@ -201,7 +200,6 @@ body {
   align-items: center;
   gap: 1.5rem;
 }
-
 
 .not-found-image {
   width: 100%;
