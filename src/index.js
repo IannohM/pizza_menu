@@ -74,20 +74,26 @@ function Menu() {
       <h2>our menu</h2>
 
       {numPizzas > 0 ? (
-        <ul className="pizzas">
-          {/* {pizzaData.map((pizza) => (
+        <>
+          <p>
+            Authentic Italian cuisine: 6 creative dishes, all baked in our stone
+            oven, all organic, and all utterly delicious.
+          </p>
+          <ul className="pizzas">
+            {/* {pizzaData.map((pizza) => (
           <Pizza
-            name={pizza.name}
-            ingredient={pizza.ingredients}
-            image={pizza.photoName}
-            price={pizza.price}
+          name={pizza.name}
+          ingredient={pizza.ingredients}
+          image={pizza.photoName}
+          price={pizza.price}
           />
-        ))} */}
+          ))} */}
 
-          {pizzaData.map((pizza) => (
-            <Pizza pizza={pizza} key={pizza.name} />
-          ))}
-        </ul>
+            {pizzaData.map((pizza) => (
+              <Pizza pizzaObj={pizza} key={pizza.name} />
+            ))}
+          </ul>
+        </>
       ) : (
         <div className="not-found">
           <div className="not-found-content">
@@ -96,7 +102,9 @@ function Menu() {
               alt="No pizzas found"
               className="not-found-image"
             />
-            <h2 className="not-found-title">We're still working on our menu. Please come back later</h2>
+            <h2 className="not-found-title">
+              We're still working on our menu. Please come back later
+            </h2>
           </div>
 
           <div className="not-found-decor">🍕✨🍕</div>
@@ -106,20 +114,44 @@ function Menu() {
   );
 }
 
-function Pizza(props) {
-  console.log(props);
+function Pizza({ pizzaObj }) {
+  // Destructuring
+  const { photoName, name, ingredients, price, soldOut } = pizzaObj;
+  console.log(pizzaObj);
+  const availablePizza = pizzaObj.soldOut;
 
+  //~ Display all pizzas
+  // if(pizzaObj.soldOut) return null
+
+  // return (
+  //   <li className="pizza">
+  //     <img src={pizzaObj.photoName} alt={pizzaObj.name} />
+  //     <div>
+  //       <h2>{pizzaObj.name}</h2>
+  //       <p>{pizzaObj.ingredients}</p>
+  //       <p>
+  //         Price: <span className="price">${pizzaObj.price}</span>
+  //       </p>
+  //     </div>
+  //   </li>
+  // );
+
+  //~ Display only the available pizzas using Ternary
   return (
-    <li className="pizza">
-      <img src={props.pizza.photoName} alt={props.name} />
-      <div>
-        <h2>{props.pizza.name}</h2>
-        <p>{props.pizza.ingredients}</p>
-        <p>
-          Price: <span className="price">${props.pizza.price}</span>
-        </p>
-      </div>
-    </li>
+    <ul className="pizza-card">
+      {!availablePizza ? (
+        <li className="pizza">
+          <img src={photoName} alt={name} />
+          <div>
+            <h2>{name}</h2>
+            <p>{ingredients}</p>
+            <p>
+              Price: <span className="price">${price}</span>
+            </p>
+          </div>
+        </li>
+      ) : null}
+    </ul>
   );
 }
 
@@ -139,7 +171,12 @@ function Footer() {
             </p>
             <button className="btn">Oder</button>
           </div>
-        ) : <p>We're happy to welcome you between {openHour}:00 and {closeHour}:00  </p> }
+        ) : (
+          <p>
+            We're happy to welcome you between {openHour}:00 and {closeHour}
+            :00{" "}
+          </p>
+        )}
       </footer>
     </div>
   );
