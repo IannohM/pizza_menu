@@ -143,13 +143,18 @@ body {
   font-size: 1.6rem;
 }
 
-.pizza.sold-out {
+.sold-out {
   color: #888;
 }
 
-.pizza.sold-out img {
+.sold-out img {
   filter: grayscale();
   opacity: 0.8;
+}
+
+.sold-out .price {
+color: oklch(57.7% 0.245 27.325);
+font-style: italic;
 }
 
 .footer {

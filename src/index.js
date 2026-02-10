@@ -118,13 +118,13 @@ function Pizza({ pizzaObj }) {
   // Destructuring
   const { photoName, name, ingredients, price, soldOut } = pizzaObj;
   console.log(pizzaObj);
-  const unavailabe = soldOut;
+  // const unavailabe = soldOut;
 
   //~ Display all pizzas
   // if(pizzaObj.soldOut) return null
 
   return (
-    <li className="pizza soldout">
+    <li className={`pizza ${soldOut ? 'sold-out' : ''}`}>
       <img src={photoName} alt={pizzaObj.name} />
       <div>
         <h2>{name}</h2>
