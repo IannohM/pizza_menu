@@ -118,41 +118,48 @@ function Pizza({ pizzaObj }) {
   // Destructuring
   const { photoName, name, ingredients, price, soldOut } = pizzaObj;
   console.log(pizzaObj);
-  const availablePizza = pizzaObj.soldOut;
+  const unavailabe = soldOut;
 
   //~ Display all pizzas
   // if(pizzaObj.soldOut) return null
 
-  // return (
-  //   <li className="pizza">
-  //     <img src={pizzaObj.photoName} alt={pizzaObj.name} />
-  //     <div>
-  //       <h2>{pizzaObj.name}</h2>
-  //       <p>{pizzaObj.ingredients}</p>
-  //       <p>
-  //         Price: <span className="price">${pizzaObj.price}</span>
-  //       </p>
-  //     </div>
-  //   </li>
-  // );
+  return (
+    <li className="pizza soldout">
+      <img src={photoName} alt={pizzaObj.name} />
+      <div>
+        <h2>{name}</h2>
+        <p>{ingredients}</p>
+        <span className="price">
+          {soldOut ? "Sold Out" : `Price: $ ${price}`}
+        </span>
+
+        {/* //~ OR */}
+        {/* {soldOut ? (
+          <span className="sold-out">Sold Out</span>
+        ) : (
+          <span className="price">price: ${price}</span>
+        )} */}
+      </div>
+    </li>
+  );
 
   //~ Display only the available pizzas using Ternary
-  return (
-    <ul className="pizza-card">
-      {!availablePizza ? (
-        <li className="pizza">
-          <img src={photoName} alt={name} />
-          <div>
-            <h2>{name}</h2>
-            <p>{ingredients}</p>
-            <p>
-              Price: <span className="price">${price}</span>
-            </p>
-          </div>
-        </li>
-      ) : null}
-    </ul>
-  );
+  // return (
+  //   <ul className="pizza-card">
+  //     {!unavailabe ? (
+  //       <li className="pizza">
+  //         <img src={photoName} alt={name} />
+  //         <div>
+  //           <h2>{name}</h2>
+  //           <p>{ingredients}</p>
+  //           <p>{soldOut}
+  //             Price: <span className="price">${price}</span>
+  //           </p>
+  //         </div>
+  //       </li>
+  //     ) : null}
+  //   </ul>
+  // );
 }
 
 function Footer() {
